@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="glass-panel login-panel">
+    <div class="header">
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+    </div>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" class="form-input" formControlName="username" placeholder="Enter your username">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" class="form-input" formControlName="password" placeholder="Enter your password">
+      </div>
+      
+      <div *ngIf="error" class="error form-group">{{ error }}</div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="loading || loginForm.invalid">
+        {{ loading ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+    
+    <div class="link-container">
+      Don't have an account? <a routerLink="/register" class="nav-link">Sign up</a>
+    </div>
+  </div>
+</div>

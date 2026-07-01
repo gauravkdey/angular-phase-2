@@ -1,0 +1,37 @@
+<div class="container">
+  <div class="glass-panel register-panel">
+    <div class="header">
+      <h2>Create Account</h2>
+      <p>Join us to access the dashboard</p>
+    </div>
+    
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" class="form-input" formControlName="username" placeholder="Choose a username">
+        <div class="error" *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.errors?.['minlength']">
+          Username must be at least 3 characters.
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" class="form-input" formControlName="password" placeholder="Create a strong password">
+        <div class="error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['minlength']">
+          Password must be at least 6 characters.
+        </div>
+      </div>
+      
+      <div *ngIf="error" class="error form-group">{{ error }}</div>
+      <div *ngIf="success" class="success form-group">{{ success }}</div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="loading || registerForm.invalid">
+        {{ loading ? 'Creating account...' : 'Sign Up' }}
+      </button>
+    </form>
+    
+    <div class="link-container">
+      Already have an account? <a routerLink="/login" class="nav-link">Sign in</a>
+    </div>
+  </div>
+</div>
